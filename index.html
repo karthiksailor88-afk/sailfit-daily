@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071827">
+  <title>SAILFIT DAILY</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span>SAILFIT</span> <b>DAILY</b><small>TRAIN STRONG. SAIL STRONGER.</small></div>
+  <button class="avatar" aria-label="Profile">K</button>
+</header>
+
+<main class="wrap">
+  <section class="welcome">
+    <div>
+      <p class="eyebrow">YOUR PERSONAL FITNESS SPACE</p>
+      <h1>Welcome back, Sailor!</h1>
+      <p>Build strength. Improve speed. Track your progress.</p>
+    </div>
+    <div class="hero-symbol">FIT<br><span>DAILY</span></div>
+  </section>
+
+  <section class="stats">
+    <article><small>Exercises saved</small><strong id="exercise-count">0</strong></article>
+    <article><small>Completed</small><strong id="completed-count">0</strong></article>
+    <article><small>Training focus</small><strong>470 Crew</strong></article>
+  </section>
+
+  <nav class="tabs" aria-label="App sections">
+    <button class="tab active" data-tab="dashboard">Dashboard</button>
+    <button class="tab" data-tab="workouts">Workouts</button>
+    <button class="tab" data-tab="running">Running</button>
+    <button class="tab" data-tab="reports">Coach report</button>
+  </nav>
+
+  <section id="dashboard" class="page active">
+    <div class="section-heading"><div><p class="eyebrow">YOUR TRAINING</p><h2>Training categories</h2></div></div>
+    <div class="category-grid">
+      <article class="category"><span>💪</span><b>Muscle building</b><small>Chest, back, shoulders, arms and legs</small></article>
+      <article class="category"><span>⚡</span><b>Speed training</b><small>Sprints, acceleration and agility</small></article>
+      <article class="category"><span>🏃</span><b>Running endurance</b><small>Distance, pace and intervals</small></article>
+      <article class="category"><span>🧱</span><b>Isometric strength</b><small>Static holds and strength</small></article>
+      <article class="category"><span>🎯</span><b>Core stability</b><small>Control and trunk strength</small></article>
+      <article class="category"><span>🤸</span><b>Mobility & balance</b><small>Flexibility and coordination</small></article>
+      <article class="category"><span>⛓️</span><b>Leg endurance</b><small>Strength and sustained effort</small></article>
+      <article class="category"><span>🏋️</span><b>Shoulder strength</b><small>Strength and shoulder control</small></article>
+    </div>
+    <div class="panel">
+      <div class="section-heading"><div><p class="eyebrow">PERSONAL RECORDS</p><h2>Weekly progress</h2></div><span class="muted">Based on saved workouts</span></div>
+      <p id="progress-summary" class="muted">Add and complete workouts to see your progress here.</p>
+      <div class="progress-track"><div id="progress-bar"></div></div>
+    </div>
+  </section>
+
+  <section id="workouts" class="page">
+    <div class="section-heading"><div><p class="eyebrow">BUILD YOUR PLAN</p><h2>Add a workout</h2></div></div>
+    <form id="workout-form" class="panel form-grid">
+      <label>Exercise name<input id="exercise-name" required placeholder="e.g. Push-ups"></label>
+      <div class="two">
+        <label>Sets<input id="sets" type="number" min="1" max="30" value="3" required></label>
+        <label>Reps / seconds<input id="reps" type="number" min="1" max="9999" value="12" required></label>
+      </div>
+      <label>Category<select id="category">
+        <option>Muscle building</option><option>Speed training</option><option>Running endurance</option>
+        <option>Isometric strength</option><option>Leg endurance</option><option>Core stability</option>
+        <option>Shoulder strength</option><option>Balance and flexibility</option><option>470 crew fitness</option>
+      </select></label>
+      <label>Training day<select id="day">
+        <option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option>
+        <option>Friday</option><option>Saturday</option><option>Sunday</option>
+      </select></label>
+      <button class="primary" type="submit">＋ Save workout</button>
+    </form>
+    <div class="section-heading list-heading"><h2>Your saved workouts</h2><span id="list-count" class="muted">0 workouts</span></div>
+    <div id="workout-list" class="workout-list"><p class="empty">No workouts yet. Add your first exercise above.</p></div>
+  </section>
+
+  <section id="running" class="page">
+    <div class="section-heading"><div><p class="eyebrow">PHONE GPS</p><h2>Running tracker</h2></div></div>
+    <div class="panel">
+      <p class="muted">GPS tracking will use your phone's location when you open this app on your phone over HTTPS and grant permission. This laptop preview provides a manual session log.</p>
+      <div class="two">
+        <label>Distance (km)<input id="run-distance" type="number" min="0" step="0.01" placeholder="e.g. 3.00"></label>
+        <label>Time (minutes)<input id="run-time" type="number" min="0" step="1" placeholder="e.g. 18"></label>
+      </div>
+      <button class="primary" id="save-run">Save running session</button>
+      <p id="run-message" class="muted" role="status"></p>
+    </div>
+    <div class="panel"><h3>Running history</h3><div id="run-list" class="muted">No running sessions saved yet.</div></div>
+  </section>
+
+  <section id="reports" class="page">
+    <div class="section-heading"><div><p class="eyebrow">SHARE ONLY WHEN YOU CHOOSE</p><h2>Weekly coach report</h2></div></div>
+    <div class="panel">
+      <p>Your report will summarize the workouts and running sessions you record in this app. Improvement comparisons need records from at least two weeks.</p>
+      <div id="report-content" class="report-box">Start recording workouts to build your report.</div>
+      <button class="primary" id="download-report">Download report (.txt)</button>
+      <p class="muted tiny">This starter version does not send anything to your coach automatically. You review and share the report yourself.</p>
+    </div>
+  </section>
+</main>
+<footer>SAILFIT DAILY <span>•</span> Personal training tracker</footer>
+<script src="script.js"></script>
+</body>
+</html>
